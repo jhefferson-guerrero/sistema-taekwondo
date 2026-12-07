@@ -25,3 +25,12 @@ dist-ssr
 
 # Env files
 .env
+.env.*
+
+# Respaldos y datos exportados (contienen datos personales: nunca subir)
+*.csv
+*.bak
+*.dump
+respaldo*/
+respaldos*/
+estructura-bd*.sql
