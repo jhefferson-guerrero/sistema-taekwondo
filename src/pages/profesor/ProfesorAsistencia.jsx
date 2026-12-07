@@ -48,47 +48,48 @@ export default function ProfesorAsistencia() {
       if (horarioError) throw horarioError;
       setHorario(horarioData);
 
+      // El profesor no lee la tabla alumnos directamente: la funcion de la BD devuelve solo
+      // las columnas minimas (sin telefono, fecha de nacimiento ni apoderado) de los alumnos activos del horario.
       const { data: alumnosDataRaw, error: alumnosError } = await supabase
-        .from('alumnos')
-        .select(`
-          id, nombre, apellidos, disciplina, estado, cinturon,
-          horarios!inner(id),
-          asistencias ( id, fecha_asistencia, estado )
-        `)
-        .eq('estado', 'Activo')
-        .eq('horarios.id', horarioId)
-        .order('nombre', { ascending: true });
+        .rpc('profesor_alumnos_horario', { p_horario_id: horarioId });
 
       if (alumnosError) throw alumnosError;
 
+      const listaAlumnos = alumnosDataRaw || [];
+
       const dateParts = getLocalDateString().split('-');
       const targetDate = new Date(dateParts[0], dateParts[1] - 1, dateParts[2]);
-      const targetStart = targetDate.getTime();
       const targetEndObj = new Date(targetDate);
       targetEndObj.setHours(23, 59, 59, 999);
-      const targetEnd = targetEndObj.getTime();
+
+      // Solo las asistencias de hoy de esos alumnos (antes se descargaba todo el historial).
+      let asistenciasDeHoy = [];
+      if (listaAlumnos.length > 0) {
+        const { data: asistData, error: asistError } = await supabase
+          .from('asistencias')
+          .select('alumno_id, fecha_asistencia, estado')
+          .in('alumno_id', listaAlumnos.map(a => a.id))
+          .gte('fecha_asistencia', targetDate.toISOString())
+          .lte('fecha_asistencia', targetEndObj.toISOString());
+
+        if (asistError) throw asistError;
+        asistenciasDeHoy = asistData || [];
+      }
 
       const attendedTodaySet = new Set();
-
-      const alumnosProcessed = (alumnosDataRaw || []).map(a => {
-        let isFrozenToday = false;
-        if (a.asistencias && a.asistencias.length > 0) {
-          const hasAttendedToday = a.asistencias.some(att => {
-            const time = new Date(att.fecha_asistencia).getTime();
-            return time >= targetStart && time <= targetEnd && (!att.estado || att.estado === 'Presente');
-          });
-
-          isFrozenToday = a.asistencias.some(att => {
-            const time = new Date(att.fecha_asistencia).getTime();
-            return time >= targetStart && time <= targetEnd && att.estado === 'Congelado';
-          });
-
-          if (hasAttendedToday) {
-            attendedTodaySet.add(a.id);
-          }
+      const frozenTodaySet = new Set();
+      asistenciasDeHoy.forEach(att => {
+        if (!att.estado || att.estado === 'Presente') {
+          attendedTodaySet.add(att.alumno_id);
+        } else if (att.estado === 'Congelado') {
+          frozenTodaySet.add(att.alumno_id);
         }
-        return { ...a, is_frozen_today: isFrozenToday };
       });
+
+      const alumnosProcessed = listaAlumnos.map(a => ({
+        ...a,
+        is_frozen_today: frozenTodaySet.has(a.id)
+      }));
 
       setAsistenciasHoy(attendedTodaySet);
       setAlumnos(alumnosProcessed);
