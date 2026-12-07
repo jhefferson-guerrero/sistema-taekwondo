@@ -22,7 +22,8 @@ export default function ProtectedRoute({ children, allowedRoles }) {
           .eq('id', session.user.id)
           .single();
         
-        setUserRole(roleData?.role || 'admin');
+        // Sin fila en usuarios_roles NO se asume admin: queda sin rol y se le niega el acceso.
+        setUserRole(roleData?.role || null);
       }
       setLoading(false);
     };
@@ -40,7 +41,7 @@ export default function ProtectedRoute({ children, allowedRoles }) {
           .select('role')
           .eq('id', newSession.user.id)
           .single();
-        setUserRole(roleData?.role || 'admin');
+        setUserRole(roleData?.role || null);
       } else {
         setUserRole(null);
       }
@@ -74,7 +75,11 @@ export default function ProtectedRoute({ children, allowedRoles }) {
         <div className="min-h-[100dvh] w-full bg-slate-900 flex flex-col items-center justify-center p-4">
           <div className="bg-white rounded-2xl p-8 max-w-sm w-full text-center shadow-xl">
             <h2 className="text-xl font-bold text-slate-900 mb-2">Acceso Restringido</h2>
-            <p className="text-slate-500 mb-6">Tu tipo de cuenta ({userRole}) no tiene una vista asignada en el sistema actualmente.</p>
+            <p className="text-slate-500 mb-6">
+              {userRole
+                ? `Tu tipo de cuenta (${userRole}) no tiene una vista asignada en el sistema actualmente.`
+                : 'Tu cuenta no tiene un rol asignado. Contacta al administrador.'}
+            </p>
             <button 
               onClick={() => supabase.auth.signOut()} 
               className="bg-red-600 text-white font-bold py-2 px-6 rounded-full w-full"

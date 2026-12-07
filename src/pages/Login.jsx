@@ -45,8 +45,15 @@ export default function Login() {
           .eq('id', data.session.user.id)
           .single();
 
-        const userRole = roleData?.role || 'admin';
-        
+        // Sin rol asignado no se asume admin: se cierra la sesión y se avisa.
+        if (!roleData?.role) {
+          await supabase.auth.signOut();
+          setError('Tu cuenta no tiene un rol asignado. Contacta al administrador.');
+          return;
+        }
+
+        const userRole = roleData.role;
+
         if (userRole === 'profesor') {
           navigate('/profesor/horarios');
         } else {
