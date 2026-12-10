@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { supabase } from '../services/supabaseClient';
+import useCierreInactividad, { MINUTOS_INACTIVIDAD } from '../hooks/useCierreInactividad';
 import { Loader2 } from 'lucide-react';
 
 export default function ProtectedRoute({ children, allowedRoles }) {
@@ -49,6 +50,9 @@ export default function ProtectedRoute({ children, allowedRoles }) {
 
     return () => subscription.unsubscribe();
   }, []);
+
+  // Cierra la sesion sola tras un rato sin actividad (el tiempo depende del rol).
+  useCierreInactividad(MINUTOS_INACTIVIDAD[userRole], Boolean(session && userRole));
 
   if (loading) {
     return (

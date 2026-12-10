@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../services/supabaseClient';
+import { registrarActividad, CLAVE_MOTIVO_CIERRE } from '../hooks/useCierreInactividad';
 import { ArrowRight, Lock, Mail, Loader2, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { Turnstile } from '@marsidev/react-turnstile';
 
@@ -11,7 +12,17 @@ export default function Login() {
   const [captchaToken, setCaptchaToken] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  // Aviso si la sesion anterior se cerro sola por inactividad.
+  const [aviso] = useState(() =>
+    localStorage.getItem(CLAVE_MOTIVO_CIERRE) === 'inactividad'
+      ? 'Tu sesión se cerró por inactividad. Inicia sesión de nuevo.'
+      : ''
+  );
   const navigate = useNavigate();
+
+  useEffect(() => {
+    localStorage.removeItem(CLAVE_MOTIVO_CIERRE);
+  }, []);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -53,6 +64,9 @@ export default function Login() {
         }
 
         const userRole = roleData.role;
+
+        // Reinicia el contador de inactividad para esta nueva sesion.
+        registrarActividad();
 
         if (userRole === 'profesor') {
           navigate('/profesor/horarios');
@@ -96,6 +110,13 @@ export default function Login() {
                 <h2 className="text-3xl font-semibold tracking-tight">Acceder</h2>
                 <p className="text-slate-700 dark:text-white/80 text-sm transition-colors duration-500">Ingresa tus credenciales para continuar al sistema.</p>
               </div>
+
+              {aviso && !error && (
+                <div className="bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 p-4 rounded-2xl flex items-start gap-3 text-sm animate-in fade-in slide-in-from-top-4 duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
+                  <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                  <p>{aviso}</p>
+                </div>
+              )}
 
               {error && (
                 <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-4 rounded-2xl flex items-start gap-3 text-sm animate-in fade-in slide-in-from-top-4 duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
