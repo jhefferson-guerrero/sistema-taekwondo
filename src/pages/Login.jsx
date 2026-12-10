@@ -85,7 +85,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[linear-gradient(135deg,#9b0f1f_0%,#6e0a15_100%)] dark:bg-none dark:bg-[#050505] text-slate-900 dark:text-white flex flex-col items-center justify-center p-4 relative overflow-hidden font-sans transition-colors duration-500" style={{ '--libre': 'calc(100dvh - 340px)' }}>
+    <div className="min-h-[100dvh] w-full bg-[linear-gradient(135deg,#8B0D1A_0%,#650710_100%)] dark:bg-none dark:bg-[#050505] text-slate-900 dark:text-white flex flex-col items-center justify-center p-4 relative overflow-hidden font-sans transition-colors duration-500" style={{ '--libre': 'calc(100dvh - 340px)' }}>
 
       <div className="w-full max-w-md flex flex-col items-center gap-[clamp(0.75rem,calc(var(--libre)*0.102),2.5rem)] z-10 py-[clamp(0.25rem,calc(var(--libre)*0.0816),2rem)]">
 
@@ -185,7 +185,7 @@ export default function Login() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="group relative w-full flex items-center justify-between bg-[#b3122a] text-white hover:bg-[#8f0e22] dark:bg-[#c0152b] dark:hover:bg-[#a0111f] px-6 py-[clamp(0.625rem,calc(var(--libre)*0.0408),1rem)] rounded-full mt-[clamp(0rem,calc(var(--libre)*0.0204),0.5rem)] font-medium transition-all duration-300 ease-in-out active:scale-[0.98] disabled:opacity-70 disabled:active:scale-100 disabled:cursor-not-allowed overflow-hidden"
+                  className="group relative w-full flex items-center justify-between bg-red-600 text-white hover:bg-red-700 px-6 py-[clamp(0.625rem,calc(var(--libre)*0.0408),1rem)] rounded-full mt-[clamp(0rem,calc(var(--libre)*0.0204),0.5rem)] font-medium transition-all duration-300 ease-in-out active:scale-[0.98] disabled:opacity-70 disabled:active:scale-100 disabled:cursor-not-allowed overflow-hidden"
                 >
                   <span className="relative z-10 flex-1 text-left pl-2">
                     {loading ? 'Autenticando...' : 'Ingresar al sistema'}
