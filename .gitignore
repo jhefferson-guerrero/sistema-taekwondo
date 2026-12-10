@@ -34,3 +34,7 @@ dist-ssr
 respaldo*/
 respaldos*/
 estructura-bd*.sql
+
+# SQL y carpeta supabase: no se suben al repositorio publico
+supabase/
+*.sql
