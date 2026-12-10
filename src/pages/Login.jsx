@@ -85,27 +85,12 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-slate-50 dark:bg-[#050505] text-slate-900 dark:text-white flex flex-col items-center justify-center p-4 lg:pl-[50%] relative overflow-hidden font-sans transition-colors duration-500" style={{ '--libre': 'calc(100dvh - 340px)' }}>
-
-      {/* Panel de marca: solo en pantallas anchas. En tablet vertical y celular queda oculto
-          (display:none), asi que la foto ni siquiera se descarga. */}
-      <aside className="hidden lg:block absolute inset-y-0 left-0 w-1/2 bg-black bg-[url('/login-fondo.webp')] bg-cover [background-position:85%_50%]">
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.6),transparent_35%,rgba(0,0,0,0.5))]" />
-        <div className="absolute top-10 left-10 xl:top-14 xl:left-14 flex items-center gap-4 text-white">
-          <div className="w-16 h-16 rounded-full bg-white shadow-lg overflow-hidden shrink-0">
-            <img src="/logo-fertex.webp" alt="" className="w-full h-full object-cover" />
-          </div>
-          <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-semibold tracking-[0.25em]">FERTEX</h1>
-            <p className="text-xs uppercase tracking-[0.2em] text-white/70">Sistema de gestión</p>
-          </div>
-        </div>
-      </aside>
+    <div className="min-h-[100dvh] w-full bg-slate-50 dark:bg-[#050505] text-slate-900 dark:text-white flex flex-col items-center justify-center p-4 relative overflow-hidden font-sans transition-colors duration-500" style={{ '--libre': 'calc(100dvh - 340px)' }}>
 
       <div className="w-full max-w-md flex flex-col items-center gap-[clamp(0.75rem,calc(var(--libre)*0.102),2.5rem)] z-10 py-[clamp(0.25rem,calc(var(--libre)*0.0816),2rem)]">
 
         {/* Top Logo Space */}
-        <div className="flex flex-col items-center gap-3 lg:hidden animate-in fade-in slide-in-from-top-8 duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)]">
+        <div className="flex flex-col items-center gap-3 animate-in fade-in slide-in-from-top-8 duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)]">
           <div className="w-16 h-16 rounded-full bg-white shadow-sm border border-slate-200 dark:bg-white/5 dark:border-white/10 dark:shadow-none flex items-center justify-center transition-colors duration-500 overflow-hidden">
             <img src="/logo-fertex.webp" alt="Fertex Logo" className="w-full h-full object-cover" />
           </div>
