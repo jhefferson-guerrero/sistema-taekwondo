@@ -85,7 +85,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-slate-50 dark:bg-[#050505] text-slate-900 dark:text-white flex flex-col items-center justify-center p-4 relative overflow-hidden font-sans transition-colors duration-500" style={{ '--libre': 'calc(100dvh - 340px)' }}>
+    <div className="min-h-[100dvh] w-full bg-[linear-gradient(135deg,#9b0f1f_0%,#6e0a15_100%)] dark:bg-none dark:bg-[#050505] text-slate-900 dark:text-white flex flex-col items-center justify-center p-4 relative overflow-hidden font-sans transition-colors duration-500" style={{ '--libre': 'calc(100dvh - 340px)' }}>
 
       <div className="w-full max-w-md flex flex-col items-center gap-[clamp(0.75rem,calc(var(--libre)*0.102),2.5rem)] z-10 py-[clamp(0.25rem,calc(var(--libre)*0.0816),2rem)]">
 
@@ -95,7 +95,7 @@ export default function Login() {
             <img src="/logo-fertex.webp" alt="Fertex Logo" className="w-full h-full object-cover" />
           </div>
           <div className="flex flex-col items-center [@media(max-height:731px)]:hidden">
-            <h1 className="text-sm font-medium tracking-[0.2em] uppercase text-slate-700 dark:text-white/80 text-center">Admin Portal</h1>
+            <h1 className="text-sm font-medium tracking-[0.2em] uppercase text-white/90 dark:text-white/80 text-center">Admin Portal</h1>
           </div>
         </div>
 
@@ -185,14 +185,14 @@ export default function Login() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="group relative w-full flex items-center justify-between bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-black px-6 py-[clamp(0.625rem,calc(var(--libre)*0.0408),1rem)] rounded-full mt-[clamp(0rem,calc(var(--libre)*0.0204),0.5rem)] font-medium dark:hover:bg-gray-100 transition-all duration-300 ease-in-out active:scale-[0.98] disabled:opacity-70 disabled:active:scale-100 disabled:cursor-not-allowed overflow-hidden"
+                  className="group relative w-full flex items-center justify-between bg-[#b3122a] text-white hover:bg-[#8f0e22] dark:bg-[#c0152b] dark:hover:bg-[#a0111f] px-6 py-[clamp(0.625rem,calc(var(--libre)*0.0408),1rem)] rounded-full mt-[clamp(0rem,calc(var(--libre)*0.0204),0.5rem)] font-medium transition-all duration-300 ease-in-out active:scale-[0.98] disabled:opacity-70 disabled:active:scale-100 disabled:cursor-not-allowed overflow-hidden"
                 >
                   <span className="relative z-10 flex-1 text-left pl-2">
                     {loading ? 'Autenticando...' : 'Ingresar al sistema'}
                   </span>
 
                   {/* Nested Icon Wrapper */}
-                  <div className="relative z-10 w-10 h-10 rounded-full bg-white/20 group-hover:bg-white/30 dark:bg-black/10 flex items-center justify-center dark:group-hover:bg-black/20 transition-colors duration-500 shrink-0">
+                  <div className="relative z-10 w-10 h-10 rounded-full bg-white/20 group-hover:bg-white/30 flex items-center justify-center transition-colors duration-500 shrink-0">
                     {loading ? (
                       <Loader2 className="w-5 h-5 animate-spin" strokeWidth={2} />
                     ) : (
