@@ -85,14 +85,14 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[linear-gradient(135deg,#8B0D1A_0%,#650710_100%)] dark:bg-none dark:bg-[#050505] text-slate-900 dark:text-white flex flex-col items-center justify-center p-4 relative overflow-hidden font-sans transition-colors duration-500" style={{ '--libre': 'calc(100dvh - 300px)' }}>
+    <div className="min-h-[100dvh] w-full bg-[linear-gradient(135deg,#8B0D1A_0%,#650710_100%)] dark:bg-none dark:bg-[#050505] text-slate-900 dark:text-white flex flex-col items-center justify-center p-4 relative overflow-hidden font-sans transition-colors duration-500" style={{ '--libre': 'calc(100dvh - 310px)' }}>
 
       <div className="w-full max-w-md flex flex-col items-center gap-[clamp(0.75rem,calc(var(--libre)*0.102),2.5rem)] z-10 py-[clamp(0.25rem,calc(var(--libre)*0.0816),2rem)]">
 
         {/* Top Logo Space */}
         <div className="flex flex-col items-center gap-3 animate-in fade-in slide-in-from-top-8 duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)]">
           <div className="flex flex-col items-center">
-            <h1 className="text-sm font-medium tracking-[0.2em] uppercase text-white/90 dark:text-white/80 text-center">Admin Portal</h1>
+            <h1 className="text-xl font-semibold tracking-[0.3em] uppercase text-white text-center drop-shadow-sm">Admin Portal</h1>
           </div>
         </div>
 
@@ -189,11 +189,11 @@ export default function Login() {
                   </span>
 
                   {/* Nested Icon Wrapper */}
-                  <div className="relative z-10 w-10 h-10 rounded-full bg-white/20 group-hover:bg-white/30 flex items-center justify-center transition-colors duration-500 shrink-0">
+                  <div className="relative z-10 w-10 h-10 rounded-full bg-white text-red-600 shadow-md flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105 shrink-0">
                     {loading ? (
-                      <Loader2 className="w-5 h-5 animate-spin" strokeWidth={2} />
+                      <Loader2 className="w-5 h-5 animate-spin" strokeWidth={2.5} />
                     ) : (
-                      <ArrowRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-[1px] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" strokeWidth={2} />
+                      <ArrowRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" strokeWidth={2.5} />
                     )}
                   </div>
 
