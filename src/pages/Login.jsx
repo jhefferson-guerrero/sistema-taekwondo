@@ -92,7 +92,7 @@ export default function Login() {
         {/* Top Logo Space */}
         <div className="flex flex-col items-center gap-3 animate-in fade-in slide-in-from-top-8 duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)]">
           <div className="flex flex-col items-center">
-            <h1 className="text-xl font-semibold tracking-[0.3em] uppercase text-white text-center drop-shadow-sm">Admin Portal</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-white text-center drop-shadow-sm">Admin Portal</h1>
           </div>
         </div>
 
