@@ -85,16 +85,13 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[linear-gradient(135deg,#8B0D1A_0%,#650710_100%)] dark:bg-none dark:bg-[#050505] text-slate-900 dark:text-white flex flex-col items-center justify-center p-4 relative overflow-hidden font-sans transition-colors duration-500" style={{ '--libre': 'calc(100dvh - 340px)' }}>
+    <div className="min-h-[100dvh] w-full bg-[linear-gradient(135deg,#8B0D1A_0%,#650710_100%)] dark:bg-none dark:bg-[#050505] text-slate-900 dark:text-white flex flex-col items-center justify-center p-4 relative overflow-hidden font-sans transition-colors duration-500" style={{ '--libre': 'calc(100dvh - 300px)' }}>
 
       <div className="w-full max-w-md flex flex-col items-center gap-[clamp(0.75rem,calc(var(--libre)*0.102),2.5rem)] z-10 py-[clamp(0.25rem,calc(var(--libre)*0.0816),2rem)]">
 
         {/* Top Logo Space */}
         <div className="flex flex-col items-center gap-3 animate-in fade-in slide-in-from-top-8 duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)]">
-          <div className="w-16 h-16 rounded-full bg-white shadow-sm border border-slate-200 dark:bg-white/5 dark:border-white/10 dark:shadow-none flex items-center justify-center transition-colors duration-500 overflow-hidden">
-            <img src="/logo-fertex.webp" alt="Fertex Logo" className="w-full h-full object-cover" />
-          </div>
-          <div className="flex flex-col items-center [@media(max-height:731px)]:hidden">
+          <div className="flex flex-col items-center">
             <h1 className="text-sm font-medium tracking-[0.2em] uppercase text-white/90 dark:text-white/80 text-center">Admin Portal</h1>
           </div>
         </div>
@@ -103,10 +100,10 @@ export default function Login() {
         <div className="w-full">
 
           {/* Outer Shell */}
-          <div className="p-2 bg-white/50 border border-slate-200 border-t-[4px] border-t-red-600 dark:bg-white/[0.04] dark:border-white/15 dark:border-t-red-600 rounded-[2rem] shadow-xl dark:shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-150 ease-[cubic-bezier(0.32,0.72,0,1)] fill-mode-both transition-colors">
+          <div className="p-2 border border-transparent border-t-[4px] border-t-transparent dark:bg-white/[0.04] dark:border-white/15 dark:border-t-red-600 rounded-[2rem] dark:shadow-2xl dark:backdrop-blur-xl animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-150 ease-[cubic-bezier(0.32,0.72,0,1)] fill-mode-both transition-colors">
 
             {/* Inner Core */}
-            <div className="px-8 sm:px-10 py-[clamp(1rem,calc(var(--libre)*0.102),2.5rem)] bg-white dark:bg-[#141414] rounded-[calc(2rem-0.5rem)] shadow-sm dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] flex flex-col gap-[clamp(0.875rem,calc(var(--libre)*0.0816),2rem)] relative overflow-hidden transition-colors duration-500">
+            <div className="px-8 sm:px-10 py-[clamp(1rem,calc(var(--libre)*0.102),2.5rem)] bg-white dark:bg-[#141414] rounded-[calc(2rem-0.5rem)] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.45)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] flex flex-col gap-[clamp(0.875rem,calc(var(--libre)*0.0816),2rem)] relative overflow-hidden transition-colors duration-500">
 
               <div className="flex flex-col gap-2 relative z-10">
                 <h2 className="text-3xl font-semibold tracking-tight">Acceder</h2>
