@@ -87,7 +87,7 @@ export default function Login() {
   return (
     <div className="min-h-[100dvh] w-full bg-[linear-gradient(135deg,#8B0D1A_0%,#650710_100%)] dark:bg-none dark:bg-[#050505] text-slate-900 dark:text-white flex flex-col items-center justify-center p-4 relative overflow-hidden font-sans transition-colors duration-500" style={{ '--libre': 'calc(100dvh - 310px)' }}>
 
-      <div className="w-full max-w-md flex flex-col items-center gap-[clamp(0.75rem,calc(var(--libre)*0.102),2.5rem)] z-10 py-[clamp(0.25rem,calc(var(--libre)*0.0816),2rem)]">
+      <div className="login-escala w-full max-w-md flex flex-col items-center gap-[clamp(0.75rem,calc(var(--libre)*0.102),2.5rem)] z-10 py-[clamp(0.25rem,calc(var(--libre)*0.0816),2rem)]">
 
         {/* Top Logo Space */}
         <div className="flex flex-col items-center gap-3 animate-in fade-in slide-in-from-top-8 duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)]">

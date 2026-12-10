@@ -132,3 +132,14 @@ input:-webkit-autofill:active {
 .recharts-surface:focus {
   outline: none !important;
 }
+
+/* ===== LOGIN: SE AGRANDA EN PANTALLAS GRANDES =====
+   El bloque del login mide 448x666 px. En monitores grandes se escala por escalones
+   para que no se vea diminuto. Cada escalon exige tambien un alto minimo
+   (666 x zoom / 0.86) para que el bloque ocupe como maximo ~86% del alto y no haga scroll. */
+@media (min-width: 1500px) and (min-height: 855px) { .login-escala { zoom: 1.1; } }
+@media (min-width: 1700px) and (min-height: 930px) { .login-escala { zoom: 1.2; } }
+@media (min-width: 1900px) and (min-height: 1045px) { .login-escala { zoom: 1.35; } }
+@media (min-width: 2300px) and (min-height: 1240px) { .login-escala { zoom: 1.6; } }
+@media (min-width: 3000px) and (min-height: 1550px) { .login-escala { zoom: 2; } }
+@media (min-width: 3600px) and (min-height: 1860px) { .login-escala { zoom: 2.4; } }
