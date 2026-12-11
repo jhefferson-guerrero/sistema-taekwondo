@@ -93,14 +93,17 @@ export default function Login() {
         <div className="w-full relative mt-12 [@media(max-height:640px)]:mt-10">
 
           {/* Logo sobre el borde superior de la tarjeta */}
-          <img
-            src="/logo-fertex.webp"
-            alt="Fertex"
-            className="absolute -top-12 left-1/2 -translate-x-1/2 w-24 h-24 [@media(max-height:640px)]:-top-10 [@media(max-height:640px)]:w-20 [@media(max-height:640px)]:h-20 rounded-full bg-white border-4 border-white dark:border-[#141414] shadow-[0_8px_24px_rgba(0,0,0,0.35)] z-20"
-          />
+          {/* Se anima igual que la tarjeta para que suban juntos */}
+          <div className="absolute -top-12 [@media(max-height:640px)]:-top-10 inset-x-0 flex justify-center z-20 pointer-events-none">
+            <img
+              src="/logo-fertex.webp"
+              alt="Fertex"
+              className="w-24 h-24 [@media(max-height:640px)]:w-20 [@media(max-height:640px)]:h-20 rounded-full bg-white border-4 border-white dark:border-[#141414] shadow-[0_8px_24px_rgba(0,0,0,0.35)] animate-in fade-in slide-in-from-bottom-6 duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] fill-mode-both"
+            />
+          </div>
 
           {/* Outer Shell */}
-          <div className="p-2 border border-transparent border-t-[4px] border-t-transparent dark:bg-white/[0.04] dark:border-white/15 dark:border-t-red-600 rounded-[2rem] dark:shadow-2xl dark:backdrop-blur-xl animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-150 ease-[cubic-bezier(0.32,0.72,0,1)] fill-mode-both transition-colors">
+          <div className="p-2 border border-transparent border-t-[4px] border-t-transparent dark:bg-white/[0.04] dark:border-white/15 dark:border-t-red-600 rounded-[2rem] dark:shadow-2xl dark:backdrop-blur-xl animate-in fade-in slide-in-from-bottom-6 duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] fill-mode-both transition-colors">
 
             {/* Inner Core */}
             <div className="px-8 sm:px-10 py-[clamp(1rem,calc(var(--libre)*0.102),2.5rem)] bg-white dark:bg-[#141414] rounded-[calc(2rem-0.5rem)] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.45)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] flex flex-col gap-[clamp(0.875rem,calc(var(--libre)*0.0816),2rem)] relative overflow-hidden transition-colors duration-500">
