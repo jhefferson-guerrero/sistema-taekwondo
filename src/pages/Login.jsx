@@ -85,20 +85,20 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[linear-gradient(135deg,#8B0D1A_0%,#650710_100%)] dark:bg-none dark:bg-[#050505] text-slate-900 dark:text-white flex flex-col items-center justify-center p-4 relative overflow-hidden font-sans transition-colors duration-500" style={{ '--libre': 'calc(100dvh - 310px)' }}>
+    <div className="min-h-[100dvh] w-full bg-[linear-gradient(135deg,#8B0D1A_0%,#650710_100%)] dark:bg-none dark:bg-[#050505] text-slate-900 dark:text-white flex flex-col items-center justify-center p-3 sm:p-4 relative overflow-hidden font-sans transition-colors duration-500" style={{ '--libre': 'calc(100dvh - 310px)' }}>
 
       <div className="login-escala w-full max-w-md flex flex-col items-center gap-[clamp(0.75rem,calc(var(--libre)*0.102),2.5rem)] z-10 py-[clamp(0.25rem,calc(var(--libre)*0.0816),2rem)]">
 
         {/* Login Container (Double-Bezel Architecture) */}
-        <div className="w-full relative mt-12 [@media(max-height:640px)]:mt-10">
+        <div className="w-full relative mt-10 sm:mt-12 [@media(max-height:640px)]:mt-10">
 
           {/* Logo sobre el borde superior de la tarjeta */}
           {/* Se anima igual que la tarjeta para que suban juntos */}
-          <div className="absolute -top-12 [@media(max-height:640px)]:-top-10 inset-x-0 flex justify-center z-20 pointer-events-none">
+          <div className="absolute -top-10 sm:-top-12 [@media(max-height:640px)]:-top-10 inset-x-0 flex justify-center z-20 pointer-events-none">
             <img
               src="/logo-fertex.webp"
               alt="Fertex"
-              className="w-24 h-24 [@media(max-height:640px)]:w-20 [@media(max-height:640px)]:h-20 rounded-full bg-white border-4 border-white dark:border-[#141414] shadow-[0_8px_24px_rgba(0,0,0,0.35)] animate-in fade-in slide-in-from-bottom-6 duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] fill-mode-both"
+              className="w-20 h-20 sm:w-24 sm:h-24 [@media(max-height:640px)]:w-20 [@media(max-height:640px)]:h-20 rounded-full bg-white border-4 border-white dark:border-[#141414] shadow-[0_8px_24px_rgba(0,0,0,0.35)] animate-in fade-in slide-in-from-bottom-6 duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] fill-mode-both"
             />
           </div>
 
@@ -106,10 +106,10 @@ export default function Login() {
           <div className="p-2 border border-transparent border-t-[4px] border-t-transparent dark:bg-white/[0.04] dark:border-white/15 dark:border-t-red-600 rounded-[2rem] dark:shadow-2xl dark:backdrop-blur-xl animate-in fade-in slide-in-from-bottom-6 duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] fill-mode-both transition-colors">
 
             {/* Inner Core */}
-            <div className="px-8 sm:px-10 py-[clamp(1rem,calc(var(--libre)*0.102),2.5rem)] bg-white dark:bg-[#141414] rounded-[calc(2rem-0.5rem)] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.45)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] flex flex-col gap-[clamp(0.875rem,calc(var(--libre)*0.0816),2rem)] relative overflow-hidden transition-colors duration-500">
+            <div className="px-5 sm:px-10 py-[clamp(1rem,calc(var(--libre)*0.102),2.5rem)] bg-white dark:bg-[#141414] rounded-[calc(2rem-0.5rem)] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.45)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] flex flex-col gap-[clamp(0.875rem,calc(var(--libre)*0.0816),2rem)] relative overflow-hidden transition-colors duration-500">
 
-              <div className="flex flex-col gap-2 relative z-10 pt-4">
-                <h2 className="text-3xl font-semibold tracking-tight">Acceder</h2>
+              <div className="flex flex-col gap-2 relative z-10 pt-2 sm:pt-4">
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Acceder</h2>
                 <p className="text-slate-700 dark:text-white/80 text-sm transition-colors duration-500">Ingresa tus credenciales para continuar al sistema.</p>
               </div>
 
@@ -140,7 +140,7 @@ export default function Login() {
                       onChange={(e) => setEmail(e.target.value)}
                       disabled={loading}
                       placeholder="Correo electrónico"
-                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 dark:bg-white/5 dark:border-white/10 dark:text-white dark:placeholder:text-white/30 rounded-2xl py-[clamp(0.625rem,calc(var(--libre)*0.0408),1rem)] pl-12 pr-4 focus:outline-none focus:border-red-500 focus:bg-white dark:focus:bg-white/10 focus:ring-1 focus:ring-red-500 transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 dark:bg-white/5 dark:border-white/10 dark:text-white dark:placeholder:text-white/30 rounded-2xl py-[clamp(0.625rem,calc(var(--libre)*0.0408),1rem)] pl-11 sm:pl-12 pr-3 sm:pr-4 focus:outline-none focus:border-red-500 focus:bg-white dark:focus:bg-white/10 focus:ring-1 focus:ring-red-500 transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed"
                       required
                     />
                   </div>
@@ -155,7 +155,7 @@ export default function Login() {
                       onChange={(e) => setPassword(e.target.value)}
                       disabled={loading}
                       placeholder="Contraseña"
-                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 dark:bg-white/5 dark:border-white/10 dark:text-white dark:placeholder:text-white/30 rounded-2xl py-[clamp(0.625rem,calc(var(--libre)*0.0408),1rem)] pl-12 pr-12 focus:outline-none focus:border-red-500 focus:bg-white dark:focus:bg-white/10 focus:ring-1 focus:ring-red-500 transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 dark:bg-white/5 dark:border-white/10 dark:text-white dark:placeholder:text-white/30 rounded-2xl py-[clamp(0.625rem,calc(var(--libre)*0.0408),1rem)] pl-11 sm:pl-12 pr-11 sm:pr-12 focus:outline-none focus:border-red-500 focus:bg-white dark:focus:bg-white/10 focus:ring-1 focus:ring-red-500 transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed"
                       required
                     />
                     <button
